@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>바삭한바삭한 — 우리들의 아카이브</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap');
+:root{--ink:#20201e;--muted:#85847f;--paper:#f7f6f2;--line:#20201e;--lime:#d8f36a;--orange:#ff744e;--cream:#fffaf1;--yellow:#fff0a6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans','Noto Sans KR',sans-serif}
+button{font:inherit;cursor:pointer}.shell{max-width:1240px;margin:auto;padding:28px 42px 0}
+header{height:64px;border:3px solid var(--ink);border-radius:999px;background:var(--yellow);display:flex;align-items:center;justify-content:center;position:relative}
+.logo{position:static;font-family:'Noto Sans KR',sans-serif;font-size:30px;line-height:1;font-weight:900;letter-spacing:-2px;text-align:center}.logo span{color:var(--orange)}
+nav{display:none}
+.tabs{display:flex;gap:8px;border:0;padding:24px 0 16px}.tab{border:2px solid var(--ink);background:var(--cream);padding:10px 18px;border-radius:999px;font-weight:900;font-size:13px;color:var(--ink)}.tab.active{background:var(--lime);color:var(--ink)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;padding:18px 0}.section-title{font-size:22px;font-weight:900;letter-spacing:-.8px}.section-sub{font-size:12px;color:#fff4ed;font-weight:700;margin-top:5px}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:2px solid var(--ink);background:var(--cream);border-radius:999px;padding:8px 13px;font-size:11px;font-weight:900;color:var(--ink)}.filter.active{background:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:70px}.card{background:var(--cream);border-radius:18px;overflow:hidden;border:3px solid var(--ink);transition:.18s}.card:hover{transform:translateY(-5px)}.photo{height:245px;position:relative;overflow:hidden;background:var(--cream)}.photo img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;transition:transform .4s}.card:hover .photo img{transform:scale(1.03)}.tag{position:absolute;top:13px;left:13px;background:var(--lime);border:2px solid var(--ink);padding:6px 10px;border-radius:999px;font-size:10px;font-weight:900}.heart{position:absolute;right:13px;top:13px;width:36px;height:36px;border:2px solid var(--ink);border-radius:50%;background:var(--cream);font-size:17px}.card-body{padding:17px 18px 19px}.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.card h3{font-size:17px;letter-spacing:-.5px;margin:0;font-weight:900}.date{font-size:10px;color:#777}.card p{font-size:12px;color:#777;margin:9px 0 0;line-height:1.6}.meta{display:flex;gap:12px;margin-top:14px;font-size:10px;color:#777;font-weight:700}
+.food .photo{height:220px}.food .photo:after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#0005)}.food .rating{position:absolute;bottom:13px;left:15px;color:white;font-size:12px;font-weight:800;z-index:1}.food .price{position:absolute;bottom:13px;right:15px;color:white;font-size:11px;z-index:1}
+.empty{padding:70px 20px;text-align:center;color:#999;grid-column:1/-1}.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:8px}
+footer{border-top:3px solid var(--ink);padding:25px 0 35px;display:flex;justify-content:space-between;color:#fff4ed;font-size:11px;font-weight:800}
+@media(max-width:760px){.shell{padding:18px 19px 0}header{height:60px}.logo{font-size:23px;letter-spacing:-1.5px}nav{gap:2px}nav button{font-size:11px;padding:8px}.featured-wrap{padding:16px 0 28px}.featured-card{height:auto!important;min-height:0!important;aspect-ratio:4/5}.featured-viewport{border-radius:18px}}
+@media(max-width:460px){nav{gap:9px}.grid{grid-template-columns:1fr}.photo,.food .photo{height:230px}.hero-stamp{display:none}.featured-card{height:auto!important;min-height:0!important;aspect-ratio:4/5}.featured-card img{object-fit:cover}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="logo">바삭한<span>바삭한</span></div>
+</header>
+<style>
+/* One large, centered hero photo at a time */
+.featured-wrap{padding:18px 0 24px}
+.featured-head{display:none}
+.featured-viewport{position:relative;overflow:hidden;border:3px solid var(--ink);border-radius:24px;background:var(--cream);box-shadow:none}
+.featured-track{display:flex;transition:transform .8s cubic-bezier(.22,.75,.25,1);will-change:transform}
+.featured-card{flex:0 0 100%;height:min(66vh,650px);min-height:380px;position:relative;overflow:hidden;background:var(--cream)}
+.featured-card img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+.featured-card:after{content:none}
+.featured-caption,.featured-index{display:none}
+.featured-controls{display:flex;justify-content:center;align-items:center;gap:16px;padding-top:15px}
+.featured-controls button{width:30px;height:30px;border:2px solid var(--ink);background:var(--lime);border-radius:50%;font-size:16px;line-height:1;color:var(--ink)}
+.featured-dots{display:flex;gap:7px;align-items:center}
+.featured-dots button{border:2px solid var(--ink);background:var(--cream)}
+.featured-dots button.active{width:22px;border-radius:8px;background:var(--lime)}
+@media(max-width:760px){.featured-wrap{padding:16px 0 28px}.featured-card{height:auto!important;min-height:0!important;aspect-ratio:4/5}.featured-viewport{border-radius:18px}}
+@media(max-width:460px){.featured-card{height:auto!important;min-height:0!important;aspect-ratio:4/5}.featured-card img{object-fit:cover}}
+</style>
+<section class="featured-wrap" aria-label="메인 엽사 갤러리">
+ <div class="featured-viewport" id="featureViewport"><div class="featured-track" id="featureTrack">
+  <article class="featured-card"><img src="images/KakaoTalk_20261204_224159139.jpg" alt="바삭한 엽사 1"></article>
+  <article class="featured-card"><img src="images/KakaoTalk_20261204_223910763.jpg" alt="바삭한 엽사 2"></article>
+  <article class="featured-card"><img src="images/KakaoTalk_20261204_230854905.jpg" alt="바삭한 엽사 3"></article>
+  <article class="featured-card"><img src="images/KakaoTalk_20261205_212935940.jpg" alt="바삭한 엽사 4"></article>
+  <article class="featured-card"><img src="images/KakaoTalk_20261207_154010595.png" alt="바삭한 엽사 5"></article>
+  <article class="featured-card"><img src="images/KakaoTalk_20261207_154350247.jpg" alt="바삭한 엽사 6"></article>
+  <article class="featured-card"><img src="images/KakaoTalk_20261207_161051145.jpg" alt="바삭한 엽사 7"></article>
+ </div></div>
+ <div class="featured-controls"><button id="featurePrev" aria-label="이전 사진">‹</button><div class="featured-dots" id="featureDots"></div><button id="featureNext" aria-label="다음 사진">›</button></div>
+</section>
+<!-- 아카이브 및 맛집 모아보기 영역 (현재는 메인 캐러셀만 표시)
+<div class="tabs"><button class="tab active" data-view="gallery">📸 아카이브</button><button class="tab" data-view="food">🍜 맛집 모아보기</button></div>
+<section class="toolbar">
+  <div><div class="section-title" id="sectionTitle">마에스트로킴의 걸작선.zip</div><div class="section-sub" id="sectionSub">우리만 보기 아까운 순간들 · 24 POSTS</div></div>
+  <div class="filters" id="filters"><button class="filter active" data-filter="all">전체</button><button class="filter" data-filter="legend">레전드</button><button class="filter" data-filter="trip">여행</button><button class="filter" data-filter="daily">일상</button></div>
+</section>
+<main class="grid" id="grid"></main>
+-->
+<footer><span>© 바삭한바삭한 — OUR PRIVATE ARCHIVE</span><span>MADE WITH LOVE & A LITTLE CHAOS ✳</span></footer>
+</div>
+<script>
+// 메인 캐러셀만 유지합니다.
+(()=>{
+ const track=document.getElementById('featureTrack');
+ const viewport=document.getElementById('featureViewport');
+ const cards=[...track.children]; const dots=document.getElementById('featureDots');
+ let index=0,timer=null;
+ cards.forEach((_,i)=>{const d=document.createElement('button');d.setAttribute('aria-label',`${i+1}번 사진`);d.addEventListener('click',()=>{go(i);restart()});dots.appendChild(d)});
+ function go(n){index=(n+cards.length)%cards.length;track.style.transform=`translateX(${-index*100}%)`;[...dots.children].forEach((d,i)=>d.classList.toggle('active',i===index));}
+ function next(){go(index+1)}
+ document.getElementById('featureNext').addEventListener('click',()=>{next();restart()});
+ document.getElementById('featurePrev').addEventListener('click',()=>{go(index-1);restart()});
+ function restart(){clearInterval(timer);timer=setInterval(next,3000)}
+ viewport.addEventListener('mouseenter',()=>clearInterval(timer));viewport.addEventListener('mouseleave',restart);
+ let touchStart=0;viewport.addEventListener('touchstart',e=>touchStart=e.touches[0].clientX,{passive:true});
+ viewport.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchStart;if(Math.abs(dx)>45){go(index+(dx<0?1:-1));restart()}},{passive:true});
+ go(0);restart();
+})();
+</script>
+</body></html>
